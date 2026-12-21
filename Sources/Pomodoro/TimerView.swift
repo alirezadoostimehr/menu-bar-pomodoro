@@ -131,7 +131,8 @@ struct TimerView: View {
           Text("\(minutes.wrappedValue) min").monospacedDigit().foregroundStyle(.secondary)
           Stepper(phase.rawValue, value: minutes, in: Pomodoro.minutesRange)
             .labelsHidden()
-            .accessibilityValue("\(minutes.wrappedValue) minutes")
+            .accessibilityValue(
+              minutes.wrappedValue == 1 ? "1 minute" : "\(minutes.wrappedValue) minutes")
         }
       }
       Text("Changes apply when you start a new session or reset the current one.")
