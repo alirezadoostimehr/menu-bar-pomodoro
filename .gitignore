@@ -36,3 +36,7 @@ xcuserdata/
 *.pem
 *.key
 *.log
+
+# Local build tools
+!/Tools/
+!/Tools/MakeIcon.swift
