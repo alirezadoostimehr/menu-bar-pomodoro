@@ -7,6 +7,7 @@ let package = Package(
   platforms: [.macOS(.v13)],
   targets: [
     .target(name: "PomodoroCore"),
+    .executableTarget(name: "Pomodoro", dependencies: ["PomodoroCore"]),
     .testTarget(name: "PomodoroCoreTests", dependencies: ["PomodoroCore"]),
   ]
 )
