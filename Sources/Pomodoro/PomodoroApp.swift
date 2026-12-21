@@ -37,6 +37,13 @@ final class PomodoroApp: NSObject, NSApplicationDelegate, ObservableObject {
     NSWorkspace.shared.notificationCenter.addObserver(
       self, selector: #selector(tick), name: NSWorkspace.didWakeNotification, object: nil)
     refresh()
+    DispatchQueue.main.async { self.showTimer() }
+  }
+
+  func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool
+  {
+    showTimer()
+    return true
   }
 
   func setMinutes(_ minutes: Int, for phase: Pomodoro.Phase) {
@@ -64,14 +71,18 @@ final class PomodoroApp: NSObject, NSApplicationDelegate, ObservableObject {
   }
 
   @objc private func togglePopover() {
-    guard let button = item.button else { return }
     if popover.isShown {
       popover.performClose(nil)
     } else {
-      tick()
-      popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-      popover.contentViewController?.view.window?.makeKey()
+      showTimer()
     }
+  }
+
+  private func showTimer() {
+    guard let button = item.button, !popover.isShown else { return }
+    tick()
+    popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+    popover.contentViewController?.view.window?.makeKey()
   }
 
   @objc private func tick() {
